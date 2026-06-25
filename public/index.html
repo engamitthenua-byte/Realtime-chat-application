@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Messaging Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div id="auth" class="auth-container">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+    </div>
+
+    <div id="register" class="auth-container hidden">
+      <h2>Register</h2>
+      <form id="registerForm">
+        <input type="text" id="regUsername" placeholder="Username" required />
+        <input type="password" id="regPassword" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+      <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+    </div>
+
+    <div id="chat" class="hidden">
+      <div class="sidebar">
+        <h3>Users</h3>
+        <ul id="UsersList"></ul>
+
+        <button id="logoutBtn">Logout</button>
+      </div>
+
+
+      <div class="main-chat">
+        <div class="chat-header">
+          <h3 id="currentChannel">Personal Chat</h3>
+          <input type="text" id="searchInput" placeholder="Search messages..." />
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <div class="message-input">
+          <input type="text" id="messageInput" placeholder="Type a message..." maxlength="500" />
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+
+
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
