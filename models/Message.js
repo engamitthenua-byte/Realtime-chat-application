@@ -1,11 +1,48 @@
-import mongoose from 'mongoose';
+const mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema({
-  chatId: String, // for private chat: sorted usernames 'user1-user2'
-  sender: String,
-  receiver: String,
-  content: String,
-  timestamp: Date
+  chatId: {
+    type: String,
+    required: true,
+    index: true
+  },
+  sender: {
+    type: String,
+    required: true,
+    index: true
+  },
+  receiver: {
+    type: String,
+    required: true,
+    index: true
+  },
+  content: {
+    type: String,
+    required: true,
+    trim: true
+  },
+  read: {
+    type: Boolean,
+    default: false
+  },
+  timestamp: {
+    type: Date,
+    default: Date.now,
+    index: true
+  }
 });
 
-export default mongoose.model('Message', messageSchema);
+// Helper static to get unified chatId for any two usernames
+messageSchema.statics.getChatId = function (userA, userB) {
+  return [userA, userB].sort().join(':');
+};
+
+// Virtual to support 'message' property alias for 'content'
+messageSchema.virtual('message')
+  .get(function () { return this.content; })
+  .set(function (val) { this.content = val; });
+
+messageSchema.set('toJSON', { virtuals: true });
+messageSchema.set('toObject', { virtuals: true });
+
+module.exports = mongoose.model('Message', messageSchema);

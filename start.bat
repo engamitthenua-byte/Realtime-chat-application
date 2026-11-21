@@ -3,8 +3,8 @@ REM ==============================
 REM Start Node.js server and open browser
 REM ==============================
 
-REM Change directory to your backend folder
-cd /d "E:\My collage project\real-time-messaging-platform\backend"
+REM Change directory to project root folder
+cd /d "%~dp0"
 
 REM Start the Node.js server
 echo Starting Node.js server...
